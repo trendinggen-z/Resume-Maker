@@ -1,345 +1,954 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RESUME MAKER </title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              200: '#bfdbfe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#1e3a8a',
-              950: '#0f172a',
-            }
-          }
-        }
-      }
-    };
-    function navigate(pageId) {
-  const sections = document.querySelectorAll('section, div[id]');
-  sections.forEach(sec => sec.style.display = 'none');
-  const target = document.getElementById(pageId);
-  if (target) target.style.display = 'block';
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RESUME MAKER | Professional Resume Builder</title>
+
+<!-- PDF DOWNLOAD LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+
+<style>
+:root {
+    --green: #145c38;
+    --light: #eaf5ed;
+    --dark: #183326;
 }
-  </script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7f4;
+    color: var(--dark);
+}
+
+header {
+    background: #103c29;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #8be0a9;
+}
+
+header small {
+    color: #d2e8d9;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 30px;
+}
+
+.hero h1 {
+    color: var(--green);
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #718078;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1450px;
+    width: 94%;
+    margin: 20px auto 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px #0000000b;
+}
+
+.panel > h2 {
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.section {
+    border-bottom: 1px solid #e8eee9;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+}
+
+.section h3 {
+    color: #287347;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 0 7px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9e3dc;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #32945b;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.add-btn {
+    background: #e5f4e9;
+    color: #17613a;
+    margin-top: 12px;
+}
+
+.remove-btn {
+    background: #ffeded;
+    color: #c03939;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.secondary-btn {
+    background: #e8f1eb;
+    color: #174b31;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.entry {
+    background: #f8faf8;
+    padding: 15px;
+    border: 1px solid #e3ebe5;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.preview-panel {
+    position: sticky;
+    top: 15px;
+}
+
+.preview-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.preview-toolbar h2 {
+    color: var(--green);
+    font-size: 21px;
+}
+
+.preview-toolbar select {
+    width: auto;
+    max-width: 150px;
+}
+
+#resume {
+    background: white;
+    width: 100%;
+    min-height: 800px;
+    padding: 35px;
+    color: #252525;
+    box-shadow: 0 3px 15px #00000012;
+    overflow-wrap: anywhere;
+}
+
+.resume-header {
+    border-bottom: 3px solid var(--green);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.resume-header h1 {
+    color: var(--green);
+    font-size: 29px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.resume-header h4 {
+    color: #555;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.contact {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.resume-section {
+    margin-bottom: 20px;
+}
+
+.resume-section h3 {
+    color: var(--green);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #d5dfd7;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.resume-section p {
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.resume-item {
+    margin-bottom: 13px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resume-item strong {
+    font-size: 13px;
+}
+
+.resume-item small {
+    color: #666;
+    display: block;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skills span {
+    background: #eaf3ec;
+    color: #245c39;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* MODERN TEMPLATE */
+
+#resume.modern {
+    border-left: 9px solid #26754b;
+}
+
+#resume.modern .resume-header {
+    background: #edf5ef;
+    padding: 20px;
+}
+
+/* CLASSIC TEMPLATE */
+
+#resume.classic .resume-header {
+    text-align: center;
+    border-bottom: 1px solid #555;
+}
+
+#resume.classic .resume-header h1,
+#resume.classic .resume-section h3 {
+    color: #222;
+}
+
+#resume.classic .resume-section h3 {
+    border-bottom: 1px solid #777;
+}
+
+footer {
+    background: #103c29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+footer p {
+    color: #cbded0;
+    margin-top: 7px;
+}
+
+@media(max-width: 950px) {
+    .container {
+        grid-template-columns: 1fr;
     }
-    .font-serif-resume {
-      font-family: 'Merriweather', Georgia, serif;
+
+    .preview-panel {
+        position: static;
     }
-    .resume-page {
-      width: 100%;
-      max-width: 210mm;
-      min-height: 297mm;
-      background: #ffffff;
-      box-sizing: border-box;
+}
+
+@media(max-width: 500px) {
+    .row {
+        grid-template-columns: 1fr;
     }
-    .resume-block {
-      break-inside: avoid;
-      page-break-inside: avoid;
+
+    .panel {
+        padding: 16px;
     }
-    @media print {
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only-container {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      .resume-page {
-        max-width: 100% !important;
-        width: 100% !important;
-        min-height: auto !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      @page {
-        size: A4 portrait;
+
+    #resume {
+        padding: 20px;
+        min-height: 600px;
+    }
+
+    .resume-header h1 {
+        font-size: 23px;
+    }
+}
+
+/* PDF STYLING */
+
+.pdf-mode {
+    width: 794px !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 38px !important;
+    box-shadow: none !important;
+    background: white !important;
+}
+
+.pdf-mode .resume-section,
+.pdf-mode .resume-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.pdf-mode.modern {
+    border-left: 9px solid #26754b;
+}
+
+.pdf-mode.modern .resume-header {
+    margin: 0 0 22px;
+}
+
+/* PRINT */
+
+@media print {
+    @page {
+        size: A4;
         margin: 12mm;
-      }
     }
-  </style>
+
+    body * {
+        visibility: hidden;
+    }
+
+    #resume, #resume * {
+        visibility: visible;
+    }
+
+    #resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+}
+</style>
 </head>
-<body>in-h-screen flex-col" onload="navigate('home')"\>\</body>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl px-4 py-3 text-sm font-medium shadow-xl border transition-all"></div>
+<body>
 
-  <!-- Top Navigation Bar -->
-  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
-      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
-          <i data-lucide="file-badge" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-blue-950 leading-none">RESUME MAKER</span>
-          <span class="block text-[10px] font-semibold uppercase tracking-wider text-sky-600 mt-0.5">Executive &amp; Career Suite</span>
-        </div>
-      </button>
+<header>
+    <div class="logo">RESUME <span>MAKER.</span></div>
+    <small>Build your future. Create your professional resume.</small>
+</header>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700">
-        <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">Home</button>
-        <button onclick="navigate('builder')" data-nav="builder" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">Create Resume</button>
-        <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">My History</button>
-        <button onclick="navigate('about')" data-nav="about" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">About Us</button>
-      </nav>
+<section class="hero">
+    <h1>Create Your Professional Resume</h1>
+    <p>
+        Enter your details, choose your design and download your resume instantly.<br>
+        Simple, professional and completely free.
+    </p>
+</section>
 
-      <!-- Auth / User Actions -->
-      <div id="nav-auth-area" class="flex items-center gap-2"></div>
-    </div>
+<main class="container">
 
-    <!-- Mobile Nav Strip -->
-    <div class="lg:hidden flex items-center justify-around border-t border-slate-100 bg-blue-50/50 px-2 py-1.5 text-xs font-semibold text-blue-950">
-      <button onclick="navigate('home')" class="px-2 py-1 rounded hover:bg-blue-100">Home</button>
-      <button onclick="navigate('builder')" class="px-2 py-1 rounded hover:bg-blue-100">Create Resume</button>
-      <button onclick="navigate('dashboard')" class="px-2 py-1 rounded hover:bg-blue-100">My History</button>
-      <button onclick="navigate('about')" class="px-2 py-1 rounded hover:bg-blue-100">About Us</button>
-      <button onclick="navigate('contact')" class="px-2 py-1 rounded hover:bg-blue-100">Contact</button>
-    </div>
-  </header>
+<!-- INFORMATION FORM -->
 
-  <!-- Main Content Container -->
-  <main id="app-root" class="flex-1"></main>
+<div class="panel">
 
-  <!-- Footer -->
-  <footer class="no-print bg-blue-950 text-blue-100 mt-16 border-t border-blue-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-blue-800/70">
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-2.5 mb-3">
-            <div class="w-9 h-9 rounded-lg bg-sky-500 text-white flex items-center justify-center">
-              <i data-lucide="file-badge" class="w-5 h-5"></i>
+<h2>Enter Your Information</h2>
+
+<form id="resumeForm" onsubmit="return false;">
+
+<div class="section">
+<h3>01. Personal Information</h3>
+
+<label>Full Name *</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Professional Title</label>
+<input id="title" placeholder="e.g. Software Developer">
+
+<div class="row">
+<div>
+<label>Email Address *</label>
+<input id="email" type="email" placeholder="example@gmail.com">
+</div>
+
+<div>
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="+91 9876543210">
+</div>
+</div>
+
+<label>Location</label>
+<input id="location" placeholder="City, State, Country">
+
+<label>LinkedIn / Portfolio</label>
+<input id="linkedin" placeholder="LinkedIn or portfolio link">
+
+<label>Professional Summary</label>
+<textarea id="summary" placeholder="Write about yourself, your strengths and career goals..."></textarea>
+</div>
+
+<div class="section">
+<h3>02. Education</h3>
+<div id="education-list"></div>
+<button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+</div>
+
+<div class="section">
+<h3>03. Work Experience</h3>
+<div id="experience-list"></div>
+<button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+</div>
+
+<div class="section">
+<h3>04. Skills</h3>
+<label>Your Skills</label>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript, Python, Communication..."></textarea>
+</div>
+
+<div class="section">
+<h3>05. Projects</h3>
+<label>Project Details</label>
+<textarea id="projects" placeholder="Project name and description..."></textarea>
+</div>
+
+<div class="section">
+<h3>06. Certifications & Achievements</h3>
+<textarea id="certifications" placeholder="Certificates, awards and achievements..."></textarea>
+</div>
+
+<div class="section">
+<h3>07. Languages</h3>
+<textarea id="languages" placeholder="English, Hindi, Bengali..."></textarea>
+</div>
+
+<div class="section">
+<h3>08. Additional Information</h3>
+<textarea id="additional" placeholder="Interests, hobbies or other relevant information..."></textarea>
+</div>
+
+</form>
+
+<button type="button" class="primary-btn" onclick="generateResume()">
+GENERATE MY RESUME
+</button>
+
+<button type="button" class="secondary-btn" onclick="clearForm()">
+CLEAR ALL DETAILS
+</button>
+
+</div>
+
+<!-- RESUME PREVIEW -->
+
+<div class="panel preview-panel">
+
+<div class="preview-toolbar">
+<h2>Resume Preview</h2>
+
+<select id="template" onchange="generateResume()">
+<option value="professional">Professional</option>
+<option value="modern">Modern</option>
+<option value="classic">Classic</option>
+</select>
+</div>
+
+<div id="resume">
+
+<div class="resume-header">
+<h1>Your Name</h1>
+<h4>Professional Title</h4>
+<div class="contact">Your contact information will appear here.</div>
+</div>
+
+<div class="resume-section">
+<h3>Professional Summary</h3>
+<p>Enter your information in the form to create your resume.</p>
+</div>
+
+</div>
+
+<button type="button" class="primary-btn" id="downloadBtn" onclick="downloadPDF()">
+DOWNLOAD RESUME AS PDF
+</button>
+
+<button type="button" class="secondary-btn" onclick="window.print()">
+PRINT RESUME
+</button>
+
+</div>
+
+</main>
+
+<footer>
+<h3>RESUME MAKER</h3>
+<p>Create your professional identity with confidence.</p>
+<p>Free Resume Builder | No Login Required | No Database</p>
+<p style="margin-top:12px">© 2026 RESUME MAKER. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// GET INPUT VALUE
+
+function val(id) {
+    return document.getElementById(id).value.trim();
+}
+
+// ESCAPE HTML FOR SAFE OUTPUT
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+// ADD EDUCATION
+
+function addEducation() {
+
+    const box = document.createElement("div");
+    box.className = "entry";
+
+    box.innerHTML = `
+        <label>Degree / Qualification</label>
+        <input class="edu-degree" placeholder="B.Tech, B.Sc, MBA etc.">
+
+        <label>Institution / University</label>
+        <input class="edu-school" placeholder="College or University">
+
+        <div class="row">
+            <div>
+                <label>Start Year</label>
+                <input class="edu-start" placeholder="2022">
             </div>
-            <span class="text-lg font-extrabold tracking-tight text-white">RESUME MAKER</span>
-          </div>
-          <p class="text-sm text-blue-200/90 max-w-md leading-relaxed">
-            Built for students, graduates, engineers, managers, and senior executives who need comprehensive, multi-page, job-ready resumes with rotating layouts and zero fabricated credentials.
-          </p>
-          <p class="text-xs text-sky-300 mt-3">
-            Owner Contact: <a href="mailto:anishmukherjee3789@gmail.com" class="underline hover:text-white">anishmukherjee3789@gmail.com</a>
-          </p>
+            <div>
+                <label>End Year</label>
+                <input class="edu-end" placeholder="2026">
+            </div>
         </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Platform</h4>
-          <ul class="space-y-2 text-sm">
-            <li><button onclick="navigate('home')" class="hover:text-white transition">Home</button></li>
-            <li><button onclick="navigate('builder')" class="hover:text-white transition">Create Elaborate Resume</button></li>
-            <li><button onclick="navigate('dashboard')" class="hover:text-white transition">My History &amp; Saved</button></li>
-            <li><button onclick="navigate('about')" class="hover:text-white transition">About Us</button></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Support &amp; Legal</h4>
-          <ul class="space-y-2 text-sm">
-            <li><button onclick="navigate('contact')" class="hover:text-white transition">Contact</button></li>
-            <li><button onclick="navigate('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
-            <li><button onclick="navigate('terms')" class="hover:text-white transition">Terms &amp; Conditions</button></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/80">
-        <span>© <span id="footer-year">2026</span> RESUME MAKER. All rights reserved.</span>
-        <span>15+ Professional Templates • Multi-Page A4 Export • Guest &amp; Account Modes</span>
-      </div>
-    </div>
-  </footer>
 
-  <!-- Auth / Forgot Password Modal -->
-  <div id="auth-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-gradient-to-r from-blue-950 to-blue-800 px-6 py-4 text-white flex items-center justify-between">
-        <div>
-          <h3 id="auth-modal-title" class="text-lg font-bold">Sign In to RESUME MAKER</h3>
-          <p id="auth-modal-sub" class="text-xs text-blue-200">Unlimited resumes, saved history &amp; multi-page exports</p>
-        </div>
-        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-blue-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <label>Percentage / CGPA</label>
+        <input class="edu-grade" placeholder="8.5 CGPA / 85%">
+
+        <button type="button" class="remove-btn"
+        onclick="this.parentElement.remove();generateResume()">
+        Remove Education
         </button>
-      </div>
-      <div id="auth-modal-body" class="p-6"></div>
-    </div>
-  </div>
+    `;
 
-  <!-- Template Switcher Modal -->
-  <div id="template-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-blue-950 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Switch Resume Template (15 Designs)</h3>
-          <p class="text-xs text-blue-200">Your detailed resume content stays intact—only the layout and visual styling change.</p>
+    document.getElementById("education-list").appendChild(box);
+}
+
+// ADD EXPERIENCE
+
+function addExperience() {
+
+    const box = document.createElement("div");
+    box.className = "entry";
+
+    box.innerHTML = `
+        <label>Job Title</label>
+        <input class="exp-job" placeholder="Software Developer">
+
+        <label>Company Name</label>
+        <input class="exp-company" placeholder="Company Name">
+
+        <div class="row">
+            <div>
+                <label>Start Date</label>
+                <input class="exp-start" placeholder="Jan 2024">
+            </div>
+            <div>
+                <label>End Date</label>
+                <input class="exp-end" placeholder="Present">
+            </div>
         </div>
-        <button onclick="closeTemplateModal()" class="p-1.5 rounded-lg hover:bg-white/10">
-          <i data-lucide="x" class="w-5 h-5"></i>
+
+        <label>Responsibilities / Achievements</label>
+        <textarea class="exp-description" placeholder="Describe your responsibilities and achievements..."></textarea>
+
+        <button type="button" class="remove-btn"
+        onclick="this.parentElement.remove();generateResume()">
+        Remove Experience
         </button>
-      </div>
-      <div id="template-modal-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </div>
-  </div>
+    `;
 
-  <script>
-    const OWNER_EMAIL = 'anishmukherjee3789@gmail.com';
-    const STORAGE_KEYS = {
-      USERS: 'rm_users_v1',
-      SESSION: 'rm_session_v1',
-      GUEST_USAGE: 'rm_guest_usage_v1',
-      RESUMES: 'rm_resumes_v1',
-      CONTACTS: 'rm_contacts_v1',
-      NOTIFICATIONS: 'rm_email_outbox_v1',
-      ROTATION: 'rm_rotation_idx_v1'
-    };
+    document.getElementById("experience-list").appendChild(box);
+}
 
-    const TEMPLATES = [
-      { id: 'modern-pro', name: 'Modern Professional', category: 'Executive & Corporate', accent: '#1d4ed8', badge: 'Most Popular', desc: 'Crisp navy header band, structured multi-page blocks, and balanced spacing for senior professionals.' },
-      { id: 'classic-corp', name: 'Classic Corporate', category: 'Executive & Corporate', accent: '#0f172a', badge: 'Traditional', desc: 'Serif headings, double hairline dividers, and authoritative hierarchy for finance, legal, and leadership.' },
-      { id: 'minimalist', name: 'Minimalist', category: 'Modern & Creative', accent: '#334155', badge: 'Clean Airy', desc: 'Generous whitespace, subtle typography contrast, and distraction-free scannability for complex histories.' },
-      { id: 'creative', name: 'Creative', category: 'Modern & Creative', accent: '#0284c7', badge: 'Distinctive', desc: 'Sky-blue accent banner with dynamic section tags for product, media, and multidisciplinary leaders.' },
-      { id: 'executive', name: 'Executive', category: 'Executive & Corporate', accent: '#1e3a8a', badge: 'C-Suite Ready', desc: 'Board-ready executive overview, core pillars matrix, and extensive leadership & P&L track record.' },
-      { id: 'freshers', name: 'Freshers Resume', category: 'Students & Early Career', accent: '#2563eb', badge: 'Entry Career', desc: 'Highlights academic milestones, internships, capstone projects, and foundational technical/soft skills.' },
-      { id: 'student', name: 'Student Resume', category: 'Students & Early Career', accent: '#0369a1', badge: 'Academic & Intern', desc: 'Structured around coursework, research/projects, campus leadership, certifications, and career objective.' },
-      { id: 'technical', name: 'Technical Resume', category: 'Tech & Engineering', accent: '#0f766e', badge: 'Engineering', desc: 'Engineered for software, systems, cloud, and hardware specialists with deep stack & architecture blocks.' },
-      { id: 'it-pro', name: 'IT Professional', category: 'Tech & Engineering', accent: '#1e40af', badge: 'Enterprise IT', desc: 'Tailored for infrastructure, cybersecurity, DevOps, and enterprise IT operations with clear SLA impact.' },
-      { id: 'academic', name: 'Academic Resume', category: 'Academic & Research', accent: '#1e293b', badge: 'CV / Research', desc: 'Comprehensive curriculum vitae layout suited for publications, teaching, grants, education, and research.' },
-      { id: 'ats-simple', name: 'Simple ATS-Friendly Resume', category: 'ATS & High-Impact', accent: '#111827', badge: '100% ATS Parse', desc: 'Single-column linear flow with standard headings for maximum Applicant Tracking System compatibility.' },
-      { id: 'modern-blue', name: 'Modern Blue', category: 'Modern & Creative', accent: '#1d4ed8', badge: 'Brand Blue', desc: 'Signature light-blue and deep-blue visual rhythm with crisp section badges and high readability.' },
-      { id: 'elegant-bw', name: 'Elegant Black and White', category: 'ATS & High-Impact', accent: '#000000', badge: 'Timeless Mono', desc: 'High-contrast monochrome editorial styling that prints sharply in grayscale or color.' },
-      { id: 'pro-green', name: 'Professional Green', category: 'Executive & Corporate', accent: '#047857', badge: 'Growth & Ops', desc: 'Deep emerald accenting paired with structured metrics for operations, sustainability, and healthcare.' },
-      { id: 'two-column-pro', name: 'Premium Two-Column Design', category: 'ATS & High-Impact', accent: '#1e3a8a', badge: 'Split Layout', desc: 'Left sidebar for contact, skills, languages & credentials alongside a rich right-hand experience column.' }
+// GENERATE RESUME
+
+function generateResume() {
+
+    const name = val("name") || "Your Name";
+    const title = val("title") || "Professional Title";
+
+    const contacts = [
+        val("email"),
+        val("phone"),
+        val("location"),
+        val("linkedin")
+    ].filter(Boolean);
+
+    let html = `
+        <div class="resume-header">
+            <h1>${escapeHTML(name)}</h1>
+            <h4>${escapeHTML(title)}</h4>
+            <div class="contact">
+                ${contacts.map(escapeHTML).join(" | ")}
+            </div>
+        </div>
+    `;
+
+    // SUMMARY
+
+    if(val("summary")) {
+        html += `
+            <div class="resume-section">
+                <h3>Professional Summary</h3>
+                <p>${escapeHTML(val("summary"))}</p>
+            </div>
+        `;
+    }
+
+    // EDUCATION
+
+    const education = document.querySelectorAll("#education-list .entry");
+    let eduHTML = "";
+
+    education.forEach(item => {
+
+        const degree = item.querySelector(".edu-degree").value.trim();
+        const school = item.querySelector(".edu-school").value.trim();
+        const start = item.querySelector(".edu-start").value.trim();
+        const end = item.querySelector(".edu-end").value.trim();
+        const grade = item.querySelector(".edu-grade").value.trim();
+
+        if(degree || school || start || end || grade) {
+
+            eduHTML += `
+                <div class="resume-item">
+                    <strong>${escapeHTML(degree)}</strong>
+                    <small>${escapeHTML(school)}</small>
+                    <small>${escapeHTML(start)}${start || end ? " - " : ""}${escapeHTML(end)}</small>
+                    ${grade ? `<p>Result: ${escapeHTML(grade)}</p>` : ""}
+                </div>
+            `;
+        }
+    });
+
+    if(eduHTML) {
+        html += `
+            <div class="resume-section">
+                <h3>Education</h3>
+                ${eduHTML}
+            </div>
+        `;
+    }
+
+    // EXPERIENCE
+
+    const experiences = document.querySelectorAll("#experience-list .entry");
+    let expHTML = "";
+
+    experiences.forEach(item => {
+
+        const job = item.querySelector(".exp-job").value.trim();
+        const company = item.querySelector(".exp-company").value.trim();
+        const start = item.querySelector(".exp-start").value.trim();
+        const end = item.querySelector(".exp-end").value.trim();
+        const description = item.querySelector(".exp-description").value.trim();
+
+        if(job || company || description) {
+
+            expHTML += `
+                <div class="resume-item">
+                    <strong>${escapeHTML(job)}</strong>
+                    <small>${escapeHTML(company)}</small>
+                    <small>${escapeHTML(start)}${start || end ? " - " : ""}${escapeHTML(end)}</small>
+                    <p>${escapeHTML(description)}</p>
+                </div>
+            `;
+        }
+    });
+
+    if(expHTML) {
+        html += `
+            <div class="resume-section">
+                <h3>Work Experience</h3>
+                ${expHTML}
+            </div>
+        `;
+    }
+
+    // SKILLS
+
+    const skills = val("skills");
+
+    if(skills) {
+
+        const skillList = skills.split(/[,;\n]+/).filter(s => s.trim());
+
+        html += `
+            <div class="resume-section">
+                <h3>Skills</h3>
+                <div class="skills">
+                    ${skillList.map(s => `<span>${escapeHTML(s.trim())}</span>`).join("")}
+                </div>
+            </div>
+        `;
+    }
+
+    // OTHER INFORMATION
+
+    const sections = [
+        ["Projects", "projects"],
+        ["Certifications & Achievements", "certifications"],
+        ["Languages", "languages"],
+        ["Additional Information", "additional"]
     ];
 
-    const ELABORATE_SAMPLE = {
-      resumeTitle: 'Elaborate Senior Engineering & Product Leadership Resume — 2026',
-      personal: {
-        fullName: 'Arindam Chatterjee',
-        title: 'Principal Systems Architect & Engineering Manager',
-        phone: '+91 98300 45120',
-        email: 'arindam.chatterjee@example.com',
-        address: 'Salt Lake Sector V, Kolkata, West Bengal 700091, India',
-        photo: '',
-        linkedin: 'https://linkedin.com/in/arindam-chatterjee-eng',
-        portfolio: 'https://github.com/arindam-arch'
-      },
-      objective: '',
-      education: [
-        {
-          id: 'edu-1',
-          level: 'Postgraduate (M.Tech / M.S.)',
-          degree: 'M.Tech in Computer Science & Distributed Systems',
-          institution: 'Jadavpur University',
-          board: 'Jadavpur University',
-          year: '2017',
-          score: '8.94 CGPA'
-        },
-        {
-          id: 'edu-2',
-          level: 'Undergraduate (B.Tech / B.E. / B.Sc)',
-          degree: 'B.Tech in Electronics & Communication Engineering',
-          institution: 'Maulana Abul Kalam Azad University of Technology (MAKAUT)',
-          board: 'MAKAUT',
-          year: '2015',
-          score: '8.42 CGPA'
-        },
-        {
-          id: 'edu-3',
-          level: 'Higher Secondary (12th)',
-          degree: 'Higher Secondary (Science — Physics, Chemistry, Mathematics)',
-          institution: 'St. Xavier’s Collegiate School',
-          board: 'WBCHSE',
-          year: '2011',
-          score: '91.4%'
-        }
-      ],
-      experienceMode: 'experienced',
-      experiences: [
-        {
-          id: 'exp-1',
-          company: 'NexusCloud Enterprise Systems Pvt. Ltd.',
-          role: 'Principal Systems Architect & Engineering Lead',
-          duration: 'Jan 2022 – Present',
-          scope: 'Leading 3 cross-functional platform teams (24 engineers) responsible for multi-region cloud core services, financial ledger pipelines, and high-availability APIs serving 4.5M+ active business accounts.',
-          responsibilities: 'Architected event-driven microservices using TypeScript, Go, and PostgreSQL.\nDefined engineering roadmaps, technical RFCs, capacity planning, and incident post-mortem standards.\nMentored 8 senior & mid-level engineers and conducted architectural reviews across product squads.',
-          achievements: 'Reduced p99 API latency by 48% (from 410ms to 213ms) across peak settlement windows.\nCut monthly cloud infrastructure spend by 31% ($18,400/month savings) via right-sizing and query optimization.\nMaintained 99.98% platform uptime across 6 consecutive quarters with zero data-loss incidents.'
-        },
-        {
-          id: 'exp-2',
-          company: 'FinBridge Technologies Ltd.',
-          role: 'Senior Software Engineer — Core Platform',
-          duration: 'Jul 2018 – Dec 2021',
-          scope: 'Owned real-time transaction reconciliation, role-based access control, and automated reporting engines for enterprise banking and supply-chain clients.',
-          responsibilities: 'Designed idempotent payment ingestion workers and relational audit schemas in PostgreSQL.\nPartnered with product managers and security auditors to implement SOC2 & ISO27001 controls.\nAutomated CI/CD deployment pipelines and integrated end-to-end integration test suites.',
-          achievements: 'Processed 12M+ monthly transactions with 99.995% reconciliation accuracy.\nAccelerated release cycle cadence from bi-weekly manual deployments to daily automated releases.'
-        },
-        {
-          id: 'exp-3',
-          company: 'Eastern Grid Analytics Corp.',
-          role: 'Software Engineer',
-          duration: 'Aug 2017 – Jun 2018',
-          scope: 'Built telemetry ingestion and operational monitoring dashboards for industrial equipment and power distribution nodes.',
-          responsibilities: 'Developed time-series aggregation queries and real-time alert rules.\nCollaborated with field operations teams to translate telemetry anomalies into actionable runbooks.',
-          achievements: 'Shortened fault detection time for regional substations by 37%.'
-        }
-      ],
-      skills: {
-        technical: 'Distributed Systems, Microservices Architecture, REST & GraphQL APIs, Event-Driven Design, PostgreSQL, Redis, Docker, Kubernetes, CI/CD',
-        soft: 'Technical Leadership, Cross-Functional Alignment, Stakeholder Communication, Mentorship, Structured Problem Solving, Incident Command',
-        computer: 'TypeScript, JavaScript, Go, Python, SQL, Linux Administration, Git, Prometheus/Grafana',
-        other: 'System Design RFC Authoring, Technical Hiring & Interviewing, Agile/Scrum Delivery, Vendor & Cloud Cost Governance'
-      },
-      additional: {
-        projects: 'Multi-Region Ledger Engine: Built a deterministic double-entry ledger prototype with automated replay verification and sub-50ms write paths.\nOpen-Source Schema Diff CLI: Created a command-line migration safety checker that flags lock-heavy SQL changes before production rollout.',
-        certifications: 'AWS Certified Solutions Architect – Associate\nCertified Kubernetes Application Developer (CKAD)\nLinux Foundation — FinOps & Cloud Cost Optimization Fundamentals',
-        languages: 'English (Full Professional Proficiency), Bengali (Native), Hindi (Fluent)',
-        internships: 'Research & Engineering Intern, Kolkata Metro & Smart Grid Lab (May 2016 – Jul 2016) — Evaluated fault-tolerance models for sensor telemetry networks.',
-        awards: 'Excellence in Engineering Leadership Award (2024)\nBest Technical Architecture Paper — Eastern India Computing Symposium (2017)',
-        hobbies: 'Mechanical keyboard building, chess endgame analysis, long-distance cycling, reading history of science & engineering',
-        references: 'Subhankar Sen, VP of Engineering, NexusCloud Enterprise Systems — Available upon request.'
-      }
-    };
+    sections.forEach(([heading, id]) => {
 
-    // State
-    let state = {
-      page: 'home',
-      currentTemplateId: 'modern-pro',
-      rotationIndex: Number(localStorage.getItem(STORAGE_KEYS.ROTATION) || 0),
-      resumeData: createEmptyResume(),
-      generatedResume: null,
-      editingResumeId: null,
-      templateGalleryFilter: 'All',
-      activeFormTab: 'personal',
-      authModalMode: 'login'
-    };
+        const content = val(id);
 
-    function createEmptyResume() {
-      return {
-        resumeTitle: '',
-        personal: {
-          fullName: '',
-          title: '',
-          phone: '',
+        if(content) {
+            html += `
+                <div class="resume-section">
+                    <h3>${heading}</h3>
+                    <p>${escapeHTML(content)}</p>
+                </div>
+            `;
+        }
+    });
+
+    const resume = document.getElementById("resume");
+
+    resume.innerHTML = html;
+
+    resume.className = document.getElementById("template").value;
+}
+
+// DOWNLOAD PDF - FIXED FUNCTION
+
+async function downloadPDF() {
+
+    if(!val("name") || !val("email")) {
+        alert("Please enter your Full Name and Email Address first.");
+        return;
+    }
+
+    const button = document.getElementById("downloadBtn");
+
+    if(typeof html2pdf === "undefined") {
+        alert("PDF library could not load. Please check your internet connection and reload the website.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "GENERATING PDF...";
+
+    try {
+
+        // Generate latest resume
+        generateResume();
+
+        const element = document.getElementById("resume");
+
+        // Prepare safe filename
+        const filename = val("name")
+            .replace(/[^a-z0-9]/gi, "_") + "_Resume.pdf";
+
+        // Add PDF layout class
+        element.classList.add("pdf-mode");
+
+        // Wait for layout and fonts
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const options = {
+
+            margin: [10, 10, 10, 10],
+
+            filename: filename,
+
+            image: {
+                type: "jpeg",
+                quality: 0.98
+            },
+
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: "#ffffff",
+                scrollX: 0,
+                scrollY: 0,
+                windowWidth: 1000
+            },
+
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            },
+
+            pagebreak: {
+                mode: ["css", "legacy"]
+            }
+        };
+
+        // Generate and download PDF
+        await html2pdf()
+            .set(options)
+            .from(element)
+            .save();
+
+    } catch(error) {
+
+        console.error("PDF Error:", error);
+
+        alert("Unable to generate PDF. Please try again or use the Print Resume option.");
+
+    } finally {
+
+        document.getElementById("resume").classList.remove("pdf-mode");
+
+        button.disabled = false;
+        button.textContent = "DOWNLOAD RESUME AS PDF";
+    }
+}
+
+// CLEAR FORM
+
+function clearForm() {
+
+    if(!confirm("Are you sure you want to clear all your information?")) {
+        return;
+    }
+
+    document.getElementById("resumeForm").reset();
+
+    document.getElementById("education-list").innerHTML = "";
+    document.getElementById("experience-list").innerHTML = "";
+
+    document.getElementById("template").value = "professional";
+
+    generateResume();
+
+    addEducation();
+    addExperience();
+}
+
+// LIVE PREVIEW
+
+document.addEventListener("input", function(event) {
+
+    if(event.target.matches("input, textarea")) {
+        generateResume();
+    }
+
+});
+
+// INITIALIZE WEBSITE
+
+addEducation();
+addExperience();
+generateResume();
+
+</script>
+
+</body>
+</html>
