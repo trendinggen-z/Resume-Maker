@@ -26,7 +26,12 @@
         }
       }
     };
-    function navigate ( ){}
+    function navigate(pageId) {
+  const sections = document.querySelectorAll('section, div[id]');
+  sections.forEach(sec => sec.style.display = 'none');
+  const target = document.getElementById(pageId);
+  if (target) target.style.display = 'block';
+}
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
