@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESUME MAKER — Elaborate AI-Powered Professional Resume Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-serif-resume {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .resume-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      box-sizing: border-box;
+    }
+    .resume-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .resume-page {
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl px-4 py-3 text-sm font-medium shadow-xl border transition-all"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+          <i data-lucide="file-badge" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-blue-950 leading-none">RESUME MAKER</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-wider text-sky-600 mt-0.5">Executive &amp; Career Suite</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700">
+        <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">Home</button>
+        <button onclick="navigate('builder')" data-nav="builder" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">Create Resume</button>
+        <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">My History</button>
+        <button onclick="navigate('about')" data-nav="about" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-900 transition">About Us</button>
+      </nav>
+
+      <!-- Auth / User Actions -->
+      <div id="nav-auth-area" class="flex items-center gap-2"></div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="lg:hidden flex items-center justify-around border-t border-slate-100 bg-blue-50/50 px-2 py-1.5 text-xs font-semibold text-blue-950">
+      <button onclick="navigate('home')" class="px-2 py-1 rounded hover:bg-blue-100">Home</button>
+      <button onclick="navigate('builder')" class="px-2 py-1 rounded hover:bg-blue-100">Create Resume</button>
+      <button onclick="navigate('dashboard')" class="px-2 py-1 rounded hover:bg-blue-100">My History</button>
+      <button onclick="navigate('about')" class="px-2 py-1 rounded hover:bg-blue-100">About Us</button>
+      <button onclick="navigate('contact')" class="px-2 py-1 rounded hover:bg-blue-100">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-blue-950 text-blue-100 mt-16 border-t border-blue-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-blue-800/70">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-sky-500 text-white flex items-center justify-center">
+              <i data-lucide="file-badge" class="w-5 h-5"></i>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight text-white">RESUME MAKER</span>
+          </div>
+          <p class="text-sm text-blue-200/90 max-w-md leading-relaxed">
+            Built for students, graduates, engineers, managers, and senior executives who need comprehensive, multi-page, job-ready resumes with rotating layouts and zero fabricated credentials.
+          </p>
+          <p class="text-xs text-sky-300 mt-3">
+            Owner Contact: <a href="mailto:anishmukherjee3789@gmail.com" class="underline hover:text-white">anishmukherjee3789@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigate('home')" class="hover:text-white transition">Home</button></li>
+            <li><button onclick="navigate('builder')" class="hover:text-white transition">Create Elaborate Resume</button></li>
+            <li><button onclick="navigate('dashboard')" class="hover:text-white transition">My History &amp; Saved</button></li>
+            <li><button onclick="navigate('about')" class="hover:text-white transition">About Us</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Support &amp; Legal</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigate('contact')" class="hover:text-white transition">Contact</button></li>
+            <li><button onclick="navigate('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
+            <li><button onclick="navigate('terms')" class="hover:text-white transition">Terms &amp; Conditions</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/80">
+        <span>© <span id="footer-year">2026</span> RESUME MAKER. All rights reserved.</span>
+        <span>15+ Professional Templates • Multi-Page A4 Export • Guest &amp; Account Modes</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth / Forgot Password Modal -->
+  <div id="auth-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-950 to-blue-800 px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <h3 id="auth-modal-title" class="text-lg font-bold">Sign In to RESUME MAKER</h3>
+          <p id="auth-modal-sub" class="text-xs text-blue-200">Unlimited resumes, saved history &amp; multi-page exports</p>
+        </div>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-blue-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="auth-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- Template Switcher Modal -->
+  <div id="template-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-blue-950 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Switch Resume Template (15 Designs)</h3>
+          <p class="text-xs text-blue-200">Your detailed resume content stays intact—only the layout and visual styling change.</p>
+        </div>
+        <button onclick="closeTemplateModal()" class="p-1.5 rounded-lg hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="template-modal-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_EMAIL = 'anishmukherjee3789@gmail.com';
+    const STORAGE_KEYS = {
+      USERS: 'rm_users_v1',
+      SESSION: 'rm_session_v1',
+      GUEST_USAGE: 'rm_guest_usage_v1',
+      RESUMES: 'rm_resumes_v1',
+      CONTACTS: 'rm_contacts_v1',
+      NOTIFICATIONS: 'rm_email_outbox_v1',
+      ROTATION: 'rm_rotation_idx_v1'
+    };
+
+    const TEMPLATES = [
+      { id: 'modern-pro', name: 'Modern Professional', category: 'Executive & Corporate', accent: '#1d4ed8', badge: 'Most Popular', desc: 'Crisp navy header band, structured multi-page blocks, and balanced spacing for senior professionals.' },
+      { id: 'classic-corp', name: 'Classic Corporate', category: 'Executive & Corporate', accent: '#0f172a', badge: 'Traditional', desc: 'Serif headings, double hairline dividers, and authoritative hierarchy for finance, legal, and leadership.' },
+      { id: 'minimalist', name: 'Minimalist', category: 'Modern & Creative', accent: '#334155', badge: 'Clean Airy', desc: 'Generous whitespace, subtle typography contrast, and distraction-free scannability for complex histories.' },
+      { id: 'creative', name: 'Creative', category: 'Modern & Creative', accent: '#0284c7', badge: 'Distinctive', desc: 'Sky-blue accent banner with dynamic section tags for product, media, and multidisciplinary leaders.' },
+      { id: 'executive', name: 'Executive', category: 'Executive & Corporate', accent: '#1e3a8a', badge: 'C-Suite Ready', desc: 'Board-ready executive overview, core pillars matrix, and extensive leadership & P&L track record.' },
+      { id: 'freshers', name: 'Freshers Resume', category: 'Students & Early Career', accent: '#2563eb', badge: 'Entry Career', desc: 'Highlights academic milestones, internships, capstone projects, and foundational technical/soft skills.' },
+      { id: 'student', name: 'Student Resume', category: 'Students & Early Career', accent: '#0369a1', badge: 'Academic & Intern', desc: 'Structured around coursework, research/projects, campus leadership, certifications, and career objective.' },
+      { id: 'technical', name: 'Technical Resume', category: 'Tech & Engineering', accent: '#0f766e', badge: 'Engineering', desc: 'Engineered for software, systems, cloud, and hardware specialists with deep stack & architecture blocks.' },
+      { id: 'it-pro', name: 'IT Professional', category: 'Tech & Engineering', accent: '#1e40af', badge: 'Enterprise IT', desc: 'Tailored for infrastructure, cybersecurity, DevOps, and enterprise IT operations with clear SLA impact.' },
+      { id: 'academic', name: 'Academic Resume', category: 'Academic & Research', accent: '#1e293b', badge: 'CV / Research', desc: 'Comprehensive curriculum vitae layout suited for publications, teaching, grants, education, and research.' },
+      { id: 'ats-simple', name: 'Simple ATS-Friendly Resume', category: 'ATS & High-Impact', accent: '#111827', badge: '100% ATS Parse', desc: 'Single-column linear flow with standard headings for maximum Applicant Tracking System compatibility.' },
+      { id: 'modern-blue', name: 'Modern Blue', category: 'Modern & Creative', accent: '#1d4ed8', badge: 'Brand Blue', desc: 'Signature light-blue and deep-blue visual rhythm with crisp section badges and high readability.' },
+      { id: 'elegant-bw', name: 'Elegant Black and White', category: 'ATS & High-Impact', accent: '#000000', badge: 'Timeless Mono', desc: 'High-contrast monochrome editorial styling that prints sharply in grayscale or color.' },
+      { id: 'pro-green', name: 'Professional Green', category: 'Executive & Corporate', accent: '#047857', badge: 'Growth & Ops', desc: 'Deep emerald accenting paired with structured metrics for operations, sustainability, and healthcare.' },
+      { id: 'two-column-pro', name: 'Premium Two-Column Design', category: 'ATS & High-Impact', accent: '#1e3a8a', badge: 'Split Layout', desc: 'Left sidebar for contact, skills, languages & credentials alongside a rich right-hand experience column.' }
+    ];
+
+    const ELABORATE_SAMPLE = {
+      resumeTitle: 'Elaborate Senior Engineering & Product Leadership Resume — 2026',
+      personal: {
+        fullName: 'Arindam Chatterjee',
+        title: 'Principal Systems Architect & Engineering Manager',
+        phone: '+91 98300 45120',
+        email: 'arindam.chatterjee@example.com',
+        address: 'Salt Lake Sector V, Kolkata, West Bengal 700091, India',
+        photo: '',
+        linkedin: 'https://linkedin.com/in/arindam-chatterjee-eng',
+        portfolio: 'https://github.com/arindam-arch'
+      },
+      objective: '',
+      education: [
+        {
+          id: 'edu-1',
+          level: 'Postgraduate (M.Tech / M.S.)',
+          degree: 'M.Tech in Computer Science & Distributed Systems',
+          institution: 'Jadavpur University',
+          board: 'Jadavpur University',
+          year: '2017',
+          score: '8.94 CGPA'
+        },
+        {
+          id: 'edu-2',
+          level: 'Undergraduate (B.Tech / B.E. / B.Sc)',
+          degree: 'B.Tech in Electronics & Communication Engineering',
+          institution: 'Maulana Abul Kalam Azad University of Technology (MAKAUT)',
+          board: 'MAKAUT',
+          year: '2015',
+          score: '8.42 CGPA'
+        },
+        {
+          id: 'edu-3',
+          level: 'Higher Secondary (12th)',
+          degree: 'Higher Secondary (Science — Physics, Chemistry, Mathematics)',
+          institution: 'St. Xavier’s Collegiate School',
+          board: 'WBCHSE',
+          year: '2011',
+          score: '91.4%'
+        }
+      ],
+      experienceMode: 'experienced',
+      experiences: [
+        {
+          id: 'exp-1',
+          company: 'NexusCloud Enterprise Systems Pvt. Ltd.',
+          role: 'Principal Systems Architect & Engineering Lead',
+          duration: 'Jan 2022 – Present',
+          scope: 'Leading 3 cross-functional platform teams (24 engineers) responsible for multi-region cloud core services, financial ledger pipelines, and high-availability APIs serving 4.5M+ active business accounts.',
+          responsibilities: 'Architected event-driven microservices using TypeScript, Go, and PostgreSQL.\nDefined engineering roadmaps, technical RFCs, capacity planning, and incident post-mortem standards.\nMentored 8 senior & mid-level engineers and conducted architectural reviews across product squads.',
+          achievements: 'Reduced p99 API latency by 48% (from 410ms to 213ms) across peak settlement windows.\nCut monthly cloud infrastructure spend by 31% ($18,400/month savings) via right-sizing and query optimization.\nMaintained 99.98% platform uptime across 6 consecutive quarters with zero data-loss incidents.'
+        },
+        {
+          id: 'exp-2',
+          company: 'FinBridge Technologies Ltd.',
+          role: 'Senior Software Engineer — Core Platform',
+          duration: 'Jul 2018 – Dec 2021',
+          scope: 'Owned real-time transaction reconciliation, role-based access control, and automated reporting engines for enterprise banking and supply-chain clients.',
+          responsibilities: 'Designed idempotent payment ingestion workers and relational audit schemas in PostgreSQL.\nPartnered with product managers and security auditors to implement SOC2 & ISO27001 controls.\nAutomated CI/CD deployment pipelines and integrated end-to-end integration test suites.',
+          achievements: 'Processed 12M+ monthly transactions with 99.995% reconciliation accuracy.\nAccelerated release cycle cadence from bi-weekly manual deployments to daily automated releases.'
+        },
+        {
+          id: 'exp-3',
+          company: 'Eastern Grid Analytics Corp.',
+          role: 'Software Engineer',
+          duration: 'Aug 2017 – Jun 2018',
+          scope: 'Built telemetry ingestion and operational monitoring dashboards for industrial equipment and power distribution nodes.',
+          responsibilities: 'Developed time-series aggregation queries and real-time alert rules.\nCollaborated with field operations teams to translate telemetry anomalies into actionable runbooks.',
+          achievements: 'Shortened fault detection time for regional substations by 37%.'
+        }
+      ],
+      skills: {
+        technical: 'Distributed Systems, Microservices Architecture, REST & GraphQL APIs, Event-Driven Design, PostgreSQL, Redis, Docker, Kubernetes, CI/CD',
+        soft: 'Technical Leadership, Cross-Functional Alignment, Stakeholder Communication, Mentorship, Structured Problem Solving, Incident Command',
+        computer: 'TypeScript, JavaScript, Go, Python, SQL, Linux Administration, Git, Prometheus/Grafana',
+        other: 'System Design RFC Authoring, Technical Hiring & Interviewing, Agile/Scrum Delivery, Vendor & Cloud Cost Governance'
+      },
+      additional: {
+        projects: 'Multi-Region Ledger Engine: Built a deterministic double-entry ledger prototype with automated replay verification and sub-50ms write paths.\nOpen-Source Schema Diff CLI: Created a command-line migration safety checker that flags lock-heavy SQL changes before production rollout.',
+        certifications: 'AWS Certified Solutions Architect – Associate\nCertified Kubernetes Application Developer (CKAD)\nLinux Foundation — FinOps & Cloud Cost Optimization Fundamentals',
+        languages: 'English (Full Professional Proficiency), Bengali (Native), Hindi (Fluent)',
+        internships: 'Research & Engineering Intern, Kolkata Metro & Smart Grid Lab (May 2016 – Jul 2016) — Evaluated fault-tolerance models for sensor telemetry networks.',
+        awards: 'Excellence in Engineering Leadership Award (2024)\nBest Technical Architecture Paper — Eastern India Computing Symposium (2017)',
+        hobbies: 'Mechanical keyboard building, chess endgame analysis, long-distance cycling, reading history of science & engineering',
+        references: 'Subhankar Sen, VP of Engineering, NexusCloud Enterprise Systems — Available upon request.'
+      }
+    };
+
+    // State
+    let state = {
+      page: 'home',
+      currentTemplateId: 'modern-pro',
+      rotationIndex: Number(localStorage.getItem(STORAGE_KEYS.ROTATION) || 0),
+      resumeData: createEmptyResume(),
+      generatedResume: null,
+      editingResumeId: null,
+      templateGalleryFilter: 'All',
+      activeFormTab: 'personal',
+      authModalMode: 'login'
+    };
+
+    function createEmptyResume() {
+      return {
+        resumeTitle: '',
+        personal: {
+          fullName: '',
+          title: '',
+          phone: '',
